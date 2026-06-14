@@ -9,7 +9,7 @@ document.getElementById("search-btn").onclick = function(){
     getWeather(city)
 }
 function getWeather(city){
-    let url = "https://api.openweathermap.org/data/2.5/weather?q=" + city  + "&appid="+ apiKey + "&units=metric"
+    let url = "https://api.openweathermap.org/data/2.5/weather?q=" + city + "&appid=" + apiKey + "&units=metric"
     fetch(url)
     .then(function(response){
         return response.json()
@@ -25,10 +25,20 @@ function getWeather(city){
     })
 }
 function showWeather(data){
+    document.getElementById("weather-result").style.display = "block"  // add this
     document.getElementById("error-message").innerText = ""
     document.getElementById("city-name").innerText = data.name
-    document.getElementById("temperature").innerText = "Temperatue: " + data.main.temp + "C"  
-    document.getElementById("description").innerText = "Weather: "+ data.weather[0].description
+    document.getElementById("temperature").innerText = data.main.temp + "°C"
+    document.getElementById("description").innerText = getEmoji(data.weather[0].description.toLowerCase()) + " " + data.weather[0].description
     document.getElementById("humidity").innerText = "Humidity: " + data.main.humidity + "%"
+}
 
+function getEmoji(description) {
+    if (description.includes("clear")) return "☀️"
+    if (description.includes("cloud")) return "☁️"
+    if (description.includes("rain")) return "🌧️"
+    if (description.includes("thunder")) return "⛈️"
+    if (description.includes("snow")) return "❄️"
+    if (description.includes("mist") || description.includes("fog")) return "🌫️"
+    return "🌡️"
 }
